@@ -17,11 +17,11 @@ A sandboxed macOS app needs the outgoing network entitlement, `com.apple.securit
 
 ## Installation
 
-There is no release yet, so depend on the `main` branch in your `Package.swift`:
+Add the package to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/entremission/swift-openai.git", branch: "main")
+    .package(url: "https://github.com/entremission/swift-openai.git", from: "0.1.0")
 ],
 targets: [
     .target(

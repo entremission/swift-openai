@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 — 2026-12-26
 
 - `responses.create`, `stream`, `retrieve`, `delete`, `cancel`, `inputItems`, `countInputTokens` and `compact`, with types for the whole Responses API.
 - `chat.completions.create`, `stream` and `chunks`, with types for the whole of Chat Completions. The stream puts tool calls together and separates reasoning from the answer, `<think>` blocks included.
