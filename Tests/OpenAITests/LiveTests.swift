@@ -72,7 +72,16 @@ private enum Live {
             messages: [.user(text: Live.question)], model: try await Live.model(),
             streamOptions: .init(includeUsage: true),
             tools: [.function(name: "get_weather", description: "The weather in a city.", parameters: Live.weather)])
-        let first = try await client.chat.completions.stream(params).collect()
+        let first: [ChatCompletionStreamEvent]
+        do {
+            first = try await client.chat.completions.stream(params).collect()
+        } catch OpenAIError.status(let error)
+            where error.kind == .badRequest && error.message.contains("reasoning_effort")
+        {
+            // Some models, such as `gpt-6-luna`, only take tools here with reasoning turned off.
+            params.reasoningEffort = .off
+            first = try await client.chat.completions.stream(params).collect()
+        }
         let calls = first.compactMap { if case .toolCall(let call) = $0 { call } else { nil } }
         let call = try #require(calls.first)
         #expect(call.function?.name == "get_weather")
