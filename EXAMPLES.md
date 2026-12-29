@@ -204,6 +204,20 @@ while !isAnswered {
 
 `client.chat.completions.chunks` gives the server's chunks as they are.
 
+## Models
+
+### Effort levels a server doesn't list
+
+`reasoningEfforts(of:)` asks for a level that doesn't exist and reads the refusal, which often names those that do. A server that ignores the setting writes a reply of up to 16 tokens. Chat Completions has the same method, and a model may take other levels there.
+
+```swift
+switch try await client.responses.reasoningEfforts(of: model.rawValue) {
+case .levels(let efforts): print(efforts.map(\.rawValue))
+case .unsupported: print("It takes no effort level.")
+case .unknown: print("The server didn't say.")
+}
+```
+
 ## Arguments while they arrive
 
 `JSONValue(partialJSON:)` reads JSON that isn't finished, to show what a call is about before it is whole. Never act on it.
