@@ -21,6 +21,7 @@ final class MockTransport: HTTPTransport {
     var requests: [HTTPRequest] { recorded.withLock { $0 } }
 
     init(_ replies: Reply...) { self.replies = Mutex(replies) }
+    init(_ replies: [Reply]) { self.replies = Mutex(replies) }
 
     func send(_ request: HTTPRequest) async throws -> HTTPResponse {
         recorded.withLock { $0.append(request) }

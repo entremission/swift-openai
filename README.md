@@ -21,7 +21,7 @@ Add the package to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/entremission/swift-openai.git", from: "0.1.0")
+    .package(url: "https://github.com/entremission/swift-openai.git", from: "0.2.0")
 ],
 targets: [
     .target(
@@ -155,6 +155,12 @@ In Chat Completions it is `reasoningEffort`. Left out, the model uses its own de
 for model in try await local.models.detect() {
     print(model.id, model.contextLength ?? 0, model.acceptsImages ?? false, model.reasoningEfforts ?? [])
 }
+```
+
+For a server that doesn't list effort levels, `reasoningEfforts(of:)` finds them out from the way it refuses one. A server that ignores the setting writes a reply of up to 16 tokens:
+
+```swift
+if case .levels(let efforts) = try await client.responses.reasoningEfforts(of: "gpt-6.2-sol") { print(efforts) }
 ```
 
 ### Errors

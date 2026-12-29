@@ -38,6 +38,7 @@ python3 Scripts/generate_types.py path/to/openapi.json COMMIT    # then format
 | `ChatCompletions.swift` | `chat.completions`, its stream, putting tool calls together, conveniences |
 | `ThinkTagSplitter.swift` | Separates `<think>` blocks from the answer |
 | `ModelDetection.swift` | `models`, what servers say of their models, `responses.support()` |
+| `ReasoningEffortDetection.swift` | `reasoningEfforts(of:)`, and what an error says of effort levels |
 | `Generated/` | Types from the OpenAPI spec |
 | `Coding.swift` | Coding helpers that the generated types use |
 | `HTTP.swift` | `HTTPTransport` and its request, response and header types |
@@ -56,6 +57,7 @@ In `Tests/OpenAITests`, `Support.swift` has `MockTransport` for client tests and
 
 - On OpenAI's own service, GPT-6 models refuse tools over Chat Completions with a 400 about `reasoning_effort`. `gpt-6-luna` takes them with effort `none`; `gpt-6-astra`, `gpt-6.2-sol` and `gpt-6.3-astra` don't have that level, so they need Responses. Checked in December 2026. OpenRouter accepts them all, since it converts the request itself.
 - No server advertises the Responses API. `support()` posts `{}`, which no server can run a model for, and goes by the complaint. LM Studio answers unknown paths with a 200 and an error body.
+- Few servers list a model's effort levels, but most name them when they refuse one. `reasoningEfforts(of:)` asks for a level that doesn't exist. A refusal with the code `invalid_value` may list what the API takes and not the model, so it then asks for `minimal`, which few models have. The wordings in the tests are from servers' documentation and Radiance; the probe hasn't been run on OpenAI's own service.
 - Item IDs may be temporary (`msg_tmp_…`). With `store: false` they aren't needed when items go back.
 - Reasoning goes back only as it came: encrypted, whole and in its place among the items.
 - A reply's calls may be cut off unless its status is `completed`. A Responses stream without a terminal event throws; a Chat Completions stream that just stops is taken as complete, since servers differ in how they end one.

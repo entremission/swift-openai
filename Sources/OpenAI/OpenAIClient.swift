@@ -5,7 +5,7 @@ public struct OpenAIClient: Sendable {
     /// OpenAI's own address.
     public static let defaultBaseURL = URL(string: "https://api.openai.com/v1")!
     /// How the client introduces itself unless told otherwise.
-    public static let defaultUserAgent = "swift-openai/0.1.0"
+    public static let defaultUserAgent = "swift-openai/0.2.0"
 
     /// Settings for one request, which take precedence over the client's.
     public struct RequestOptions: Sendable {

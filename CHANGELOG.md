@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 — 2026-12-29
+
+- `responses.reasoningEfforts(of:)` and `chat.completions.reasoningEfforts(of:)`, which find out the effort levels of a model whose server doesn't list them, from the way it refuses one.
+- `APIStatusError.refusesReasoningEffort` and `reasoningEfforts(besides:)`, which recognise a refused effort level and read the levels that the server names.
+- `models.detect` reads the effort levels that Radiance lists.
+
 ## 0.1.0 — 2026-12-26
 
 - `responses.create`, `stream`, `retrieve`, `delete`, `cancel`, `inputItems`, `countInputTokens` and `compact`, with types for the whole Responses API.

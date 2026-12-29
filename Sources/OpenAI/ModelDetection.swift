@@ -93,7 +93,10 @@ public struct DetectedModel: Sendable, Hashable, Identifiable {
                 entry["context_length"], entry["context_window"], entry["max_context_length"], entry["meta"]?["n_ctx"],
                 entry["max_model_len"],
             ]),
-            acceptsImages: Self.images(entry), reasoningEfforts: Self.efforts(entry["reasoning"]?["supported_efforts"]),
+            acceptsImages: Self.images(entry),
+            // OpenRouter's way, then Radiance's.
+            reasoningEfforts: Self.efforts(
+                entry["reasoning"]?["supported_efforts"] ?? entry["capabilities"]?["reasoning_efforts"]),
             defaultReasoningEffort: Self.effort(entry["reasoning"]?["default_effort"]))
     }
 
